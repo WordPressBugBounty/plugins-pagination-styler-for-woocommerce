@@ -47,3 +47,100 @@
     margin-left: 0;
     display: block
 }
+
+.br-settings-v2.br_pagination_settings .berocket_pagination_type_fixed .br_field {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 10px;
+    max-width: 414px;
+    container-type: inline-size;
+}
+
+.br-settings-v2.br_pagination_settings :is(.berocket_pagination_type_fixed, .berocket_framework_menu_text) .br_field_settlabel_text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    min-width: 0;
+    margin: 0;
+}
+
+@container (max-width: 310px) {
+    .br-settings-v2.br_pagination_settings .berocket_pagination_type_fixed .br_field_settlabel_text {
+        grid-column: span 2;
+    }
+}
+
+.br-settings-v2.br_pagination_settings :is(.berocket_pagination_type_fixed, .berocket_framework_menu_text) .br_field_settlabel_text > input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    margin: 0;
+    padding-inline: 8px;
+    border-color: var(--br-control-border);
+    border-radius: 5px;
+}
+
+.br-settings-v2.br_pagination_settings .berocket_framework_menu_text .br_field_settlabel_text {
+    width: 100%;
+}
+
+.br-settings-v2.br_pagination_settings .berocket_framework_menu_text .br_field_settlabel_text > input {
+    max-width: 305px;
+}
+
+.br-settings-v2.br_pagination_settings .berocket_framework_menu_text .br-pagination-text-with-icon > :is(th, td) {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.br-settings-v2.br_pagination_settings .berocket_framework_menu_text .br-pagination-text-with-icon > th:empty {
+    padding-bottom: 0;
+}
+
+.br-settings-v2.br_pagination_settings .berocket_framework_menu_text .berocket_select_fontawesome {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.br-settings-v2.br_pagination_settings .berocket_framework_menu_text .berocket_selected_fa {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--br-border);
+    border-radius: 5px;
+    color: var(--br-ink);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.br-settings-v2.br_pagination_settings .berocket_framework_menu_text .berocket_select_fontawesome > .button {
+    min-width: 0;
+    min-height: 34px;
+    margin: 0 !important;
+    padding: 4px 12px;
+    border: 1px solid var(--br-control-border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--br-accent-strong);
+    box-shadow: none;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.br-settings-v2.br_pagination_settings .berocket_framework_menu_text .berocket_select_fontawesome > .button:is(:hover, :focus) {
+    background: var(--br-tint);
+    color: var(--br-accent-strong);
+}
+
+.br-settings-v2.br_pagination_settings .berocket_framework_menu_text .berocket_select_fontawesome > .button:focus-visible {
+    outline: 2px solid var(--br-accent-strong);
+    outline-offset: 2px;
+}

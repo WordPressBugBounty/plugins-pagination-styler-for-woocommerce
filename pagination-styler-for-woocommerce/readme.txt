@@ -4,8 +4,8 @@ Contributors: berocket, dholovnia
 Donate link: https://berocket.com/?utm_source=wordpress_org&utm_medium=donate&utm_campaign=pagination
 Tags: woocommerce, pagination, design, style, customization
 Requires at least: 5.0
-Tested up to: 7.1.4
-Stable tag: 3.8
+Tested up to: 7.2
+Stable tag: 3.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,6 +90,12 @@ If none of the previous listed actions helps you solve the problem, then, submit
 ---
 
 == Changelog ==
+
+= 3.9 =
+* Security - Escape tab links and labels on admin settings pages with BeRocket Framework 3.2.3.
+* Enhancement - Reorganize pagination settings, fixed position fields and text controls in the new BeRocket settings interface.
+* Security - Check permissions for settings transfers and validate imported data before applying changes.
+* Fix - Preserve encoded URLs when replacing links during settings import.
 
 = 3.8 =
 * Enhancement - Updated the Underlined numbers design with an underlined current page and visible keyboard focus.

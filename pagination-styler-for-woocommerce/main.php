@@ -12,7 +12,7 @@ include_once(plugin_dir_path( __FILE__ ) . "includes/admin/funnels.php");
 
 class BeRocket_Pagination extends BeRocket_Framework {
     public static $settings_name = 'br-pagination-options';
-    protected $plugin_version_capability = 15;
+    protected $plugin_version_capability = 0;
     protected static $instance;
     public $block_pagination_loop = false;
     protected $block_pagination_loop_stack = array();
@@ -58,6 +58,7 @@ class BeRocket_Pagination extends BeRocket_Framework {
             'key'         => '',
             'name'        => '',
             'plugin_name' => 'pagination',
+            'has_premium' => false,
             'full_name'   => 'Pagination Styler for WooCommerce',
             'norm_name'   => 'Pagination Styler',
             'price'       => '',
@@ -316,6 +317,8 @@ class BeRocket_Pagination extends BeRocket_Framework {
         $this->values = array(
             'settings_name' => 'br-pagination-options',
             'option_page'   => 'br-pagination',
+            'ui_version'     => 2,
+            'show_plugin_recommendations' => true,
             'premium_slug'  => 'woocommerce-pagination-styler',
             'free_slug'     => 'pagination-styler-for-woocommerce',
             'hpos_comp'     => true
@@ -702,11 +705,6 @@ class BeRocket_Pagination extends BeRocket_Framework {
                     'icon' => 'css3',
                     'name' => __('Custom CSS/JavaScript', 'pagination-styler-for-woocommerce'),
                 ),
-                'License' => array(
-                    'icon' => 'unlock-alt',
-                    'link' => admin_url( 'admin.php?page=berocket_account' ),
-                    'name' => __('License', 'pagination-styler-for-woocommerce'),
-                ),
             ),
             array(
             'General' => array(
@@ -823,19 +821,19 @@ class BeRocket_Pagination extends BeRocket_Framework {
                             "value"     => '1',
                         ),
                         'bottom' => array(
-                            "label_be_for"=> '<br>' . __('Bottom: ', 'pagination-styler-for-woocommerce'),
+                            "label_be_for"=> __('Bottom: ', 'pagination-styler-for-woocommerce'),
                             "type"      => "text",
                             "name"      => array("style_settings", "fixed_position", "bottom"),
                             "value"     => '1',
                         ),
                         'left' => array(
-                            "label_be_for"=> '<br>' . __('Left: ', 'pagination-styler-for-woocommerce'),
+                            "label_be_for"=> __('Left: ', 'pagination-styler-for-woocommerce'),
                             "type"      => "text",
                             "name"      => array("style_settings", "fixed_position", "left"),
                             "value"     => '1',
                         ),
                         'right' => array(
-                            "label_be_for"=> '<br>' . __('Right: ', 'pagination-styler-for-woocommerce'),
+                            "label_be_for"=> __('Right: ', 'pagination-styler-for-woocommerce'),
                             "type"      => "text",
                             "name"      => array("style_settings", "fixed_position", "right"),
                             "value"     => '1',
@@ -896,7 +894,8 @@ class BeRocket_Pagination extends BeRocket_Framework {
                     "type"      => "text",
                     "name"      => array("text_settings", "dots_prev_text"),
                     "value"     => '',
-                    "label_for" => '<br>' . __( '%ICON% - use selected Font Awesome icon', 'pagination-styler-for-woocommerce' )
+                    'tr_class'  => 'br-pagination-text-with-icon',
+                    "label_for" => __( '%ICON% - use selected Font Awesome icon', 'pagination-styler-for-woocommerce' )
                 ),
                 'dots_next_icon' => array(
                     "label"     => __('Text for dots Next', 'pagination-styler-for-woocommerce'),
@@ -909,7 +908,8 @@ class BeRocket_Pagination extends BeRocket_Framework {
                     "type"      => "text",
                     "name"      => array("text_settings", "dots_next_text"),
                     "value"     => '',
-                    "label_for" => '<br>' . __( '%ICON% - use selected Font Awesome icon', 'pagination-styler-for-woocommerce' )
+                    'tr_class'  => 'br-pagination-text-with-icon',
+                    "label_for" => __( '%ICON% - use selected Font Awesome icon', 'pagination-styler-for-woocommerce' )
                 ),
                 'prev_icon' => array(
                     "label"     => __('Text for Previous button', 'pagination-styler-for-woocommerce'),
@@ -922,7 +922,8 @@ class BeRocket_Pagination extends BeRocket_Framework {
                     "type"      => "text",
                     "name"      => array("text_settings", "prev_text"),
                     "value"     => '',
-                    "label_for" => '<br>' . __( '%ICON% - use selected Font Awesome icon', 'pagination-styler-for-woocommerce' )
+                    'tr_class'  => 'br-pagination-text-with-icon',
+                    "label_for" => __( '%ICON% - use selected Font Awesome icon', 'pagination-styler-for-woocommerce' )
                 ),
                 'next_icon' => array(
                     "label"     => __('Text for Next button', 'pagination-styler-for-woocommerce'),
@@ -935,21 +936,22 @@ class BeRocket_Pagination extends BeRocket_Framework {
                     "type"      => "text",
                     "name"      => array("text_settings", "next_text"),
                     "value"     => '',
-                    "label_for" => '<br>' . __( '%ICON% - use selected Font Awesome icon', 'pagination-styler-for-woocommerce' )
+                    'tr_class'  => 'br-pagination-text-with-icon',
+                    "label_for" => __( '%ICON% - use selected Font Awesome icon', 'pagination-styler-for-woocommerce' )
                 ),
                 'current_page' => array(
                     "label"     => __('Text for current page', 'pagination-styler-for-woocommerce'),
                     "type"      => "text",
                     "name"      => array("text_settings", "current_page"),
                     "value"     => '',
-                    "label_for" => '<br>' . __( '%PAGE% - Page number', 'pagination-styler-for-woocommerce' )
+                    "label_for" => __( '%PAGE% - Page number', 'pagination-styler-for-woocommerce' )
                 ),
                 'page' => array(
                     "label"     => __('Text for page', 'pagination-styler-for-woocommerce'),
                     "type"      => "text",
                     "name"      => array("text_settings", "page"),
                     "value"     => '',
-                    "label_for" => '<br>' . __( '%PAGE% - Page number', 'pagination-styler-for-woocommerce' )
+                    "label_for" => __( '%PAGE% - Page number', 'pagination-styler-for-woocommerce' )
                 ),
                 'first_page_icon' => array(
                     "label"     => __('Text for first page', 'pagination-styler-for-woocommerce'),
@@ -962,7 +964,8 @@ class BeRocket_Pagination extends BeRocket_Framework {
                     "type"      => "text",
                     "name"      => array("text_settings", "first_page"),
                     "value"     => '',
-                    "label_for" => '<br>' . __( '%LAST% - Last page number. %ICON% - use selected Font Awesome icon', 'pagination-styler-for-woocommerce' )
+                    'tr_class'  => 'br-pagination-text-with-icon',
+                    "label_for" => __( '%LAST% - Last page number. %ICON% - use selected Font Awesome icon', 'pagination-styler-for-woocommerce' )
                 ),
                 'last_page_icon' => array(
                     "label"     => __('Text for last page', 'pagination-styler-for-woocommerce'),
@@ -975,7 +978,8 @@ class BeRocket_Pagination extends BeRocket_Framework {
                     "type"      => "text",
                     "name"      => array("text_settings", "last_page"),
                     "value"     => '',
-                    "label_for" => '<br>' . __( '%LAST% - Last page number. %ICON% - use selected Font Awesome icon', 'pagination-styler-for-woocommerce' )
+                    'tr_class'  => 'br-pagination-text-with-icon',
+                    "label_for" => __( '%LAST% - Last page number. %ICON% - use selected Font Awesome icon', 'pagination-styler-for-woocommerce' )
                 ),
             ),
             'Custom CSS/JavaScript' => array(
